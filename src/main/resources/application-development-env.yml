@@ -144,6 +144,7 @@ algashop:
       batch-deadline: PT2M # PT3M
       dispatcher:
         enabled: false
+      delete-after-record: true
   notifications:
     email-templates:
       order-placed: 0198d0a1-2c44-7d0b-8e11-9a0b7c5d3f21

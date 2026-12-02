@@ -23,6 +23,7 @@ import java.nio.charset.StandardCharsets;
 public class OutboxRecorder {
     private final OutboxMessageRepository outboxMessageRepository;
     private final JacksonJsonSerializer<Object> outboxJsonSerializer;
+    private final OutboxProperties outboxProperties;
 
     @Transactional(propagation = Propagation.MANDATORY)
     public void record(OutboxDraft draft) {
@@ -49,6 +50,10 @@ public class OutboxRecorder {
                             .build();
 
             outboxMessageRepository.save(outboxMessage);
+
+            if (outboxProperties.isDeleteAfterRecord()) {
+                outboxMessageRepository.deleteMessage(outboxMessage.getId());
+            }
 
             log.info(
                     "Recorder {} on outbox: channel={} | aggregateId={} | id={}",

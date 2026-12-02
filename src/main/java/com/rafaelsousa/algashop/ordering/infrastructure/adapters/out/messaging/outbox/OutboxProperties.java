@@ -42,6 +42,9 @@ public class OutboxProperties {
     @NotNull
     private Dispatcher dispatcher = new Dispatcher();
 
+    @NotNull
+    private boolean deleteAfterRecord;
+
     @Data
     private static class Dispatcher {
 
